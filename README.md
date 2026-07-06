@@ -1,4 +1,4 @@
-# Threadly — MERN Stack Clothing E-Commerce App
+# shopsy — MERN Stack Clothing E-Commerce App
 
 A simple full-stack e-commerce application built with **MongoDB, Express, React (Vite), and Node.js**, made for a cloud computing lab exercise.
 
