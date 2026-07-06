@@ -19,7 +19,7 @@ const Navbar = () => {
     <header className="navbar">
       <div className="navbar-inner">
         <Link to="/" className="brand">
-          Threadly
+          Shopsy
         </Link>
         <nav className="nav-links">
           <Link to="/">Shop</Link>
