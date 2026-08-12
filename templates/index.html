@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Shopping List</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <p class="eyebrow">PERSONAL ORGANIZER</p>
+            <h1>My Shopping List</h1>
+            <p class="subtitle">
+                Keep track of everything you need.
+            </p>
+        </div>
+
+        <div class="count">
+            {{ items|length }}
+            <span>items</span>
+        </div>
+    </header>
+
+
+    <section class="add-card">
+
+        <h2>Add a new item</h2>
+
+        <form action="/add" method="POST">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Item</label>
+
+                    <input
+                        type="text"
+                        name="item_name"
+                        placeholder="e.g. Milk"
+                        required>
+                </div>
+
+
+                <div class="field">
+                    <label>Quantity</label>
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        required>
+                </div>
+
+
+                <div class="field">
+                    <label>Category</label>
+
+                    <select name="category">
+
+                        <option value="Groceries">
+                            Groceries
+                        </option>
+
+                        <option value="Household">
+                            Household
+                        </option>
+
+                        <option value="Personal">
+                            Personal
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit">
+                    + Add Item
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <section class="list-section">
+
+        <div class="section-header">
+
+            <h2>Your items</h2>
+
+            <span>
+                {{ items|length }} total
+            </span>
+
+        </div>
+
+
+        {% if items %}
+
+            <div class="items">
+
+                {% for item in items %}
+
+                <div class="item
+                    {% if item.purchased %}
+                        purchased
+                    {% endif %}
+                ">
+
+                    <div class="check">
+
+                        <a href="/toggle/{{ item.id }}">
+
+                            {% if item.purchased %}
+                                ✓
+                            {% else %}
+                                ○
+                            {% endif %}
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="item-info">
+
+                        <h3>
+                            {{ item.item_name }}
+                        </h3>
+
+                        <p>
+                            {{ item.category }}
+                            •
+                            Quantity: {{ item.quantity }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="actions">
+
+                        <a
+                            href="/delete/{{ item.id }}"
+                            class="delete"
+                            onclick="return confirm('Delete this item?')">
+
+                            Delete
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty">
+
+                <div class="empty-icon">🛒</div>
+
+                <h3>Your list is empty</h3>
+
+                <p>
+                    Add your first shopping item above.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>
